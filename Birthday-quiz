@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Quiz 🎮</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>🎮 Birthday Quiz</h1>
+  <p>Answer all questions correctly to unlock the surprise 🎁</p>
+
+  <div class="quiz">
+    <p>1️⃣ What is 10 + 11?</p>
+    <button onclick="checkAnswer(1, '21')">21</button>
+    <button onclick="checkAnswer(1, '20')">20</button>
+  </div>
+
+  <div class="quiz">
+    <p>2️⃣ Which language is used for web?</p>
+    <button onclick="checkAnswer(2, 'JavaScript')">JavaScript</button>
+    <button onclick="checkAnswer(2, 'Python')">Python</button>
+  </div>
+
+  <div class="quiz">
+    <p>3️⃣ How many years are you turning today?</p>
+    <button onclick="checkAnswer(3, '21')">21</button>
+    <button onclick="checkAnswer(3, '20')">20</button>
+  </div>
+
+  <h3 id="score">Score: 0 / 3</h3>
+
+  <div id="wish">
+    <h2>🎉 Happy 21st Birthday! 🎂</h2>
+    <p>
+      May this year bring you success, happiness,  
+      and endless reasons to smile.  
+      Keep shining and never stop dreaming 💙
+    </p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+body {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: white;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  padding: 15px;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+p {
+  font-size: 16px;
+}
+
+.quiz {
+  margin: 20px auto;
+  max-width: 400px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 10px;
+  border: none;
+}
+
+button:hover {
+  background: #38bdf8;
+}
+
+#wish {
+  display: none;
+  margin-top: 30px;
+  background: #fde68a;
+  color: black;
+  padding: 25px;
+  border-radius: 18px;
+  animation: pop 0.6s ease;
+}
+
+/* Small animation */
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Mobile specific */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 22px;
+  }
+  p {
+    font-size: 15px;
+  }
+}
+
+let score = 0;
+let answered = {};
+
+function checkAnswer(question, answer) {
+  if (answered[question]) return;
+
+  if (
+    (question === 1 && answer === "21") ||
+    (question === 2 && answer === "JavaScript") ||
+    (question === 3 && answer === "21")
+  ) {
+    score++;
+  }
+
+  answered[question] = true;
+  document.getElementById("score").innerText = `Score: ${score} / 3`;
+
+  if (score === 3) {
+    document.getElementById("wish").style.display = "block";
+  }
+}
